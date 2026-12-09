@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Monb'ah — Prophetic Medicine</title>
+    <meta
+      name="description"
+      content="Al-Monb'ah — Prophetic Medicine products, consultation services, and direct study opportunities with the Ustādh."
+    />
+    <meta property="og:title" content="Al-Monb'ah — Prophetic Medicine" />
+    <meta
+      property="og:description"
+      content="Al-Monb'ah — Prophetic Medicine products, consultation services, and direct study opportunities with the Ustādh."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Amiri (Arabic RTL), Cormorant Garamond (Display), Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===================================================================
+         HEADER / NAVIGATION (3-Zone Top Bar Contract)
+         LOGO REPLACEMENT: Place your official logo at ./assets/images/logo.png
+         =================================================================== -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Wordmark + Replaceable Logo Slot -->
+        <a href="#home" class="brand-link" aria-label="Al-Monb'ah Home">
+          <span class="logo-slot" id="header-logo-slot" title="[INSERT OFFICIAL LOGO] — Replace with assets/images/logo.png">
+            <img
+              class="brand-logo-img"
+              data-replaceable-src="./assets/images/logo.png"
+              alt="Al-Monb'ah Official Logo"
+              hidden
+            />
+            <span class="logo-placeholder-mark" aria-hidden="true">LOGO</span>
+          </span>
+          <span class="brand-wordmark">Al-Monb'ah</span>
+        </a>
+
+        <!-- Zone 2: Concise Navigation Links -->
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#products" class="nav-link">Products</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#learn" class="nav-link">Learn</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Theme Switcher + Primary CTA + Mobile Toggle -->
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Toggle light and dark theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a href="#book-session" class="btn btn-primary header-cta">Book Session</a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#about" class="mobile-nav-link">About Us</a>
+          <a href="#products" class="mobile-nav-link">Products</a>
+          <a href="#services" class="mobile-nav-link">Services</a>
+          <a href="#book-session" class="mobile-nav-link">Book a Session</a>
+          <a href="#learn" class="mobile-nav-link">Learn from the Ustādh</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- =================================================================
+           A. HOME / HERO SECTION
+           PLACEHOLDERS: [INSERT BRAND TAGLINE], [INSERT BRAND INTRODUCTION],
+           [INSERT SHORT USTĀDH INTRODUCTION]
+           ================================================================= -->
+      <section class="section hero-section geometric-canvas" id="home" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <p class="arabic-title" lang="ar" dir="rtl">الْمَنْبَع — الطِّبُّ النَّبَوِيُّ</p>
+              <h1 id="hero-heading" class="hero-title">Al-Monb'ah</h1>
+              <p class="hero-tagline" data-placeholder="tagline">[INSERT BRAND TAGLINE]</p>
+
+              <p class="hero-intro">
+                <!-- Replace with Al-Monb'ah's official welcome introduction -->
+                [INSERT BRAND INTRODUCTION — Welcome to Al-Monb'ah, a dedicated Prophetic Medicine practice offering authentic natural products, thoughtful consultation services, and opportunities for direct traditional learning.]
+              </p>
+
+              <div class="hero-cta-group">
+                <a href="#book-session" class="btn btn-primary">Book Consultation</a>
+                <a href="#products" class="btn btn-secondary">Explore Products</a>
+              </div>
+
+              <div class="hero-quick-links">
+                <a href="#services" class="text-link">Explore Services</a>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <a href="#learn" class="text-link">Learn Directly from the Ustādh</a>
+              </div>
+
+              <!-- Hero Ustādh Introduction & Direct Contact Option -->
+              <div class="hero-ustadh-card">
+                <div class="hero-ustadh-copy">
+                  <p class="eyebrow-text">Guidance &amp; Direct Study</p>
+                  <h2 class="hero-ustadh-name">[INSERT USTĀDH NAME &amp; TITLE]</h2>
+                  <p class="hero-ustadh-text">
+                    [INSERT SHORT USTĀDH INTRODUCTION — Connect directly with the Ustādh for personal enquiries, Prophetic Medicine consultations, or structured learning.]
+                  </p>
+                </div>
+                <div class="hero-ustadh-actions">
+                  <a href="#learn" class="btn btn-outline btn-sm">Contact the Ustādh</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <figure class="media-frame hero-image-frame">
+                <img
+                  src="./assets/images/hero-image.jpg"
+                  alt="Al-Monb'ah apothecary table featuring natural Sidr honey, black cumin seeds, and olive branches in morning light"
+                  class="media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="media-fallback" hidden>
+                  <span class="fallback-label">[INSERT HERO IMAGE — assets/images/hero-image.jpg]</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Smart Visitor Funnel (Non-intrusive guided journey bar) -->
+          <div class="funnel-strip" aria-labelledby="funnel-heading">
+            <div class="funnel-header">
+              <h2 id="funnel-heading" class="funnel-title">How would you like to begin?</h2>
+              <p class="funnel-subtitle">Select an area of interest for a direct path to what you need.</p>
+            </div>
+
+            <div class="funnel-grid" role="list">
+              <button type="button" class="funnel-card" data-funnel-target="#products" data-funnel-id="products" role="listitem">
+                <span class="funnel-num">01</span>
+                <span class="funnel-card-title">Discover Products</span>
+                <span class="funnel-card-desc">Browse natural offerings and submit a direct enquiry.</span>
+              </button>
+
+              <button type="button" class="funnel-card" data-funnel-target="#services" data-funnel-id="services" role="listitem">
+                <span class="funnel-num">02</span>
+                <span class="funnel-card-title">Explore Services</span>
+                <span class="funnel-card-desc">Review consultation options and structured support.</span>
+              </button>
+
+              <button type="button" class="funnel-card" data-funnel-target="#book-session" data-funnel-id="book" role="listitem">
+                <span class="funnel-num">03</span>
+                <span class="funnel-card-title">Book a Consultation</span>
+                <span class="funnel-card-desc">Request a preferred date and time for a session.</span>
+              </button>
+
+              <button type="button" class="funnel-card" data-funnel-target="#learn" data-funnel-id="learn" role="listitem">
+                <span class="funnel-num">04</span>
+                <span class="funnel-card-title">Learn from the Ustādh</span>
+                <span class="funnel-card-desc">Express interest in studying Prophetic Medicine directly.</span>
+              </button>
+            </div>
+
+            <div class="funnel-suggestion" id="funnel-suggestion" aria-live="polite" hidden>
+              <p class="funnel-suggestion-text" id="funnel-suggestion-text"></p>
+              <a href="#products" class="btn btn-primary btn-sm" id="funnel-suggestion-cta">Continue</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Islamic Geometric Section Divider -->
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <svg class="divider-star" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="7" y="7" width="18" height="18"></rect>
+          <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)"></rect>
+          <circle cx="16" cy="16" r="2.5"></circle>
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- =================================================================
+           B. ABOUT US & USTĀDH PROFILE SECTION
+           PLACEHOLDERS: [INSERT BRAND BACKGROUND & MISSION], [INSERT USTĀDH PHOTO],
+           [INSERT USTĀDH BIOGRAPHY], [INSERT USTĀDH QUALIFICATIONS],
+           [INSERT USTĀDH EXPERIENCE], [ADD VERIFIED TESTIMONIALS]
+           ================================================================= -->
+      <section class="section" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow-text">Heritage &amp; Stewardship</p>
+            <h2 id="about-heading" class="section-title">About Al-Monb'ah</h2>
+            <p class="section-subtitle">
+              Rooted in simplicity, trust, and respectful preservation of Prophetic Medicine traditions.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-story">
+              <h3>Our Background &amp; Mission</h3>
+              <p>
+                <!-- Replace with actual brand story and founding mission -->
+                [INSERT BRAND BACKGROUND &amp; MISSION — Provide the history of Al-Monb'ah, its commitment to Prophetic Medicine (At-Tibb An-Nabawi), ethical sourcing standards, and community purpose.]
+              </p>
+              <p>
+                <!-- Replace with brand values and approach -->
+                [INSERT CORE PRINCIPLES — Describe how Al-Monb'ah approaches natural wellness education, product purity, and honest, non-exaggerated guidance.]
+              </p>
+
+              <div class="about-pillars">
+                <div class="pillar-item">
+                  <span class="pillar-label">Authenticity</span>
+                  <p>[INSERT PRINCIPLE 01 — Replace with sourcing and textual integrity standards.]</p>
+                </div>
+                <div class="pillar-item">
+                  <span class="pillar-label">Responsibility</span>
+                  <p>[INSERT PRINCIPLE 02 — Replace with clarity on complementary wellness and honest counsel.]</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-media">
+              <figure class="media-frame">
+                <img
+                  src="./assets/images/herbal-ingredients.jpg"
+                  alt="Natural Prophetic botanical ingredients including dates, olive oil, black seeds, miswak twigs, and mortar on limestone"
+                  class="media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="media-fallback" hidden>
+                  <span class="fallback-label">[INSERT HERBAL INGREDIENTS IMAGE — assets/images/herbal-ingredients.jpg]</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Ustādh Dedicated Introduction & Portrait Placeholder -->
+          <article class="ustadh-profile" aria-labelledby="ustadh-heading">
+            <div class="ustadh-portrait-col">
+              <!-- USTĀDH PHOTO SLOT: Place portrait at ./assets/images/ustadh-portrait.jpg -->
+              <div class="portrait-frame" id="ustadh-portrait-slot">
+                <img
+                  class="ustadh-portrait-img"
+                  data-replaceable-src="./assets/images/ustadh-portrait.jpg"
+                  alt="Portrait of the Ustādh at Al-Monb'ah"
+                  hidden
+                />
+                <div class="portrait-placeholder" aria-label="Placeholder for Ustādh photograph">
+                  <svg class="portrait-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <circle cx="24" cy="18" r="7"></circle>
+                    <path d="M10 40c0-7.732 6.268-14 14-14s14 6.268 14 14"></path>
+                    <rect x="4" y="4" width="40" height="40" rx="4" stroke-dasharray="3 3"></rect>
+                  </svg>
+                  <span class="placeholder-tag">[INSERT USTĀDH PHOTO]</span>
+                  <span class="placeholder-hint">Save file as <code>assets/images/ustadh-portrait.jpg</code></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ustadh-bio-col">
+              <p class="eyebrow-text">Meet the Teacher &amp; Practitioner</p>
+              <h3 id="ustadh-heading" class="ustadh-name">[INSERT USTĀDH NAME &amp; TITLE]</h3>
+              <p class="ustadh-bio">
+                <!-- Replace with verified Ustādh biography -->
+                [INSERT USTĀDH BIOGRAPHY — Replace with the Ustādh's verified biography, years of study, community service, and dedication to teaching Prophetic Medicine.]
+              </p>
+
+              <dl class="ustadh-details">
+                <div class="detail-row">
+                  <dt>Qualifications</dt>
+                  <dd>[INSERT USTĀDH QUALIFICATIONS — Replace with verified scholarly and practitioner credentials.]</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Experience</dt>
+                  <dd>[INSERT USTĀDH EXPERIENCE — Replace with years of teaching, consultation, and herbal practice.]</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Approach</dt>
+                  <dd>[INSERT TEACHING &amp; PROPHETIC MEDICINE APPROACH — Describe the Ustādh's methodology and gentle educational style.]</dd>
+                </div>
+              </dl>
+
+              <div class="ustadh-actions">
+                <a href="#learn" class="btn btn-primary">Express Interest in Learning</a>
+                <button
+                  type="button"
+                  class="btn btn-secondary js-whatsapp-btn"
+                  data-wa-message="As-salāmu ʿalaykum, I would like to connect with the Ustādh regarding Al-Monb'ah."
+                >
+                  Message Ustādh on WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Verified Testimonials Slot -->
+          <div class="testimonials-placeholder-box" aria-label="Verified Testimonials Slot">
+            <div class="testimonials-placeholder-inner">
+              <p class="eyebrow-text">Community Reflections</p>
+              <p class="placeholder-copy">
+                <strong>[ADD VERIFIED TESTIMONIALS]</strong> — Replace this designated space with verified student and visitor feedback once collected and approved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           C. PRODUCTS CATALOGUE SECTION
+           PLACEHOLDERS: [ADD PRODUCT NAME], [ADD PRODUCT DESCRIPTION],
+           [ADD PRODUCT PRICE], [INSERT PRODUCT IMAGE]
+           NOTE: No medical claims or disease-cure assertions are stated.
+           ================================================================= -->
+      <section class="section surface-alt" id="products" aria-labelledby="products-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="eyebrow-text">Natural Apothecary</p>
+              <h2 id="products-heading" class="section-title">Products Catalogue</h2>
+              <p class="section-subtitle">
+                Placeholder offerings prepared for Al-Monb'ah. Replace names, descriptions, and prices with verified catalogue details.
+              </p>
+            </div>
+            <p class="catalog-count" id="catalog-count" aria-live="polite">Showing 6 of 6 items</p>
+          </div>
+
+          <!-- Functional Category Filters -->
+          <div class="filter-bar" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-btn is-active" data-filter="all">All Offerings</button>
+            <button type="button" class="filter-btn" data-filter="oils">Oils &amp; Extracts</button>
+            <button type="button" class="filter-btn" data-filter="honey">Raw Honey</button>
+            <button type="button" class="filter-btn" data-filter="herbs">Herbal Blends</button>
+            <button type="button" class="filter-btn" data-filter="essentials">Care &amp; Essentials</button>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="products-grid" id="products-grid">
+            <!-- Product 01 -->
+            <article class="product-card" data-category="oils" data-product-name="[ADD PRODUCT NAME — Product 01]">
+              <figure class="product-media">
+                <img
+                  src="./assets/images/product-01.jpg"
+                  alt="Amber glass dropper bottle with dark botanical oil and Nigella sativa seeds"
+                  class="media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="media-fallback" hidden>
+                  <span class="fallback-label">[INSERT PRODUCT IMAGE — product-01.jpg]</span>
+                </div>
+              </figure>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>Oils &amp; Extracts</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Code P-01</span>
+                </div>
+                <h3 class="product-title">[ADD PRODUCT NAME]</h3>
+                <p class="product-desc">
+                  [ADD PRODUCT DESCRIPTION — Replace with botanical origin, extraction method, and bottle volume. Do not state unverified medical claims.]
+                </p>
+                <div class="product-footer">
+                  <span class="product-price">[ADD PRODUCT PRICE]</span>
+                  <div class="product-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-product-enquire"
+                      data-product="Product 01 ([ADD PRODUCT NAME])"
+                    >
+                      Enquire
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm js-whatsapp-btn"
+                      data-wa-message="As-salāmu ʿalaykum, I would like to enquire about Product 01 from Al-Monb'ah."
+                    >
+                      WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 02 -->
+            <article class="product-card" data-category="honey" data-product-name="[ADD PRODUCT NAME — Product 02]">
+              <figure class="product-media">
+                <img
+                  src="./assets/images/product-02.jpg"
+                  alt="Clear glass apothecary jar of raw golden honey with wooden dipper on limestone"
+                  class="media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="media-fallback" hidden>
+                  <span class="fallback-label">[INSERT PRODUCT IMAGE — product-02.jpg]</span>
+                </div>
+              </figure>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>Raw Honey</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Code P-02</span>
+                </div>
+                <h3 class="product-title">[ADD PRODUCT NAME]</h3>
+                <p class="product-desc">
+                  [ADD PRODUCT DESCRIPTION — Replace with floral source, harvest region, and jar weight.]
+                </p>
+                <div class="product-footer">
+                  <span class="product-price">[ADD PRODUCT PRICE]</span>
+                  <div class="product-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-product-enquire"
+                      data-product="Product 02 ([ADD PRODUCT NAME])"
+                    >
+                      Enquire
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm js-whatsapp-btn"
+                      data-wa-message="As-salāmu ʿalaykum, I would like to enquire about Product 02 from Al-Monb'ah."
+                    >
+                      WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 03 -->
+            <article class="product-card" data-category="herbs" data-product-name="[ADD PRODUCT NAME — Product 03]">
+              <figure class="product-media">
+                <img
+                  src="./assets/images/product-03.jpg"
+                  alt="Matte deep emerald botanical pouch beside ceramic bowl of dried herbs and brass scoop"
+                  class="media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="media-fallback" hidden>
+                  <span class="fallback-label">[INSERT PRODUCT IMAGE — product-03.jpg]</span>
+                </div>
+              </figure>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>Herbal Blends</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Code P-03</span>
+                </div>
+                <h3 class="product-title">[ADD PRODUCT NAME]</h3>
+                <p class="product-desc">
+                  [ADD PRODUCT DESCRIPTION — Replace with dried botanical ingredients, preparation instructions, and net weight.]
+                </p>
+                <div class="product-footer">
+                  <span class="product-price">[ADD PRODUCT PRICE]</span>
+                  <div class="product-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-product-enquire"
+                      data-product="Product 03 ([ADD PRODUCT NAME])"
+                    >
+                      Enquire
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm js-whatsapp-btn"
+                      data-wa-message="As-salāmu ʿalaykum, I would like to enquire about Product 03 from Al-Monb'ah."
+                    >
+                      WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 04 (Visual Placeholder Container) -->
+            <article class="product-card" data-category="essentials" data-product-name="[ADD PRODUCT NAME — Product 04]">
+              <div class="product-media product-media-placeholder">
+                <div class="media-placeholder-content">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M20 7c-6 5-10 10-10 16a10 10 0 0 0 20 0c0-6-4-11-10-16z"></path>
+                    <path d="M20 14v14M16 22l4 3 4-3"></path>
+                  </svg>
+                  <span class="placeholder-tag">[INSERT PRODUCT IMAGE]</span>
+                  <span class="placeholder-hint">Slot P-04 · Care &amp; Essentials</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>Care &amp; Essentials</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Code P-04</span>
+                </div>
+                <h3 class="product-title">[ADD PRODUCT NAME]</h3>
+                <p class="product-desc">
+                  [ADD PRODUCT DESCRIPTION — Replace with item details, natural materials, and usage notes.]
+                </p>
+                <div class="product-footer">
+                  <span class="product-price">[ADD PRODUCT PRICE]</span>
+                  <div class="product-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-product-enquire"
+                      data-product="Product 04 ([ADD PRODUCT NAME])"
+                    >
+                      Enquire
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm js-whatsapp-btn"
+                      data-wa-message="As-salāmu ʿalaykum, I would like to enquire about Product 04 from Al-Monb'ah."
+                    >
+                      WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 05 (Visual Placeholder Container) -->
+            <article class="product-card" data-category="oils" data-product-name="[ADD PRODUCT NAME — Product 05]">
+              <div class="product-media product-media-placeholder">
+                <div class="media-placeholder-content">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <rect x="14" y="8" width="12" height="5" rx="1"></rect>
+                    <path d="M12 16h16l2 16H10l2-16z"></path>
+                    <circle cx="20" cy="24" r="3"></circle>
+                  </svg>
+                  <span class="placeholder-tag">[INSERT PRODUCT IMAGE]</span>
+                  <span class="placeholder-hint">Slot P-05 · Oils &amp; Extracts</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>Oils &amp; Extracts</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Code P-05</span>
+                </div>
+                <h3 class="product-title">[ADD PRODUCT NAME]</h3>
+                <p class="product-desc">
+                  [ADD PRODUCT DESCRIPTION — Replace with pressing standard, natural oil profile, and volume.]
+                </p>
+                <div class="product-footer">
+                  <span class="product-price">[ADD PRODUCT PRICE]</span>
+                  <div class="product-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-product-enquire"
+                      data-product="Product 05 ([ADD PRODUCT NAME])"
+                    >
+                      Enquire
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm js-whatsapp-btn"
+                      data-wa-message="As-salāmu ʿalaykum, I would like to enquire about Product 05 from Al-Monb'ah."
+                    >
+                      WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 06 (Visual Placeholder Container) -->
+            <article class="product-card" data-category="herbs" data-product-name="[ADD PRODUCT NAME — Product 06]">
+              <div class="product-media product-media-placeholder">
+                <div class="media-placeholder-content">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M10 30c0-10 8-18 20-20-2 12-10 20-20 20z"></path>
+                    <path d="M10 30L24 16"></path>
+                  </svg>
+                  <span class="placeholder-tag">[INSERT PRODUCT IMAGE]</span>
+                  <span class="placeholder-hint">Slot P-06 · Herbal Blends</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>Herbal Blends</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Code P-06</span>
+                </div>
+                <h3 class="product-title">[ADD PRODUCT NAME]</h3>
+                <p class="product-desc">
+                  [ADD PRODUCT DESCRIPTION — Replace with botanical ingredients, sourcing, and storage guidance.]
+                </p>
+                <div class="product-footer">
+                  <span class="product-price">[ADD PRODUCT PRICE]</span>
+                  <div class="product-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-product-enquire"
+                      data-product="Product 06 ([ADD PRODUCT NAME])"
+                    >
+                      Enquire
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm js-whatsapp-btn"
+                      data-wa-message="As-salāmu ʿalaykum, I would like to enquire about Product 06 from Al-Monb'ah."
+                    >
+                      WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           D. SERVICES SECTION
+           PLACEHOLDERS: [ADD SERVICE DETAILS]
+           ================================================================= -->
+      <section class="section" id="services" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="services-intro-grid">
+            <div class="services-intro-copy">
+              <p class="eyebrow-text">Consultations &amp; Care</p>
+              <h2 id="services-heading" class="section-title">Services Offered</h2>
+              <p class="section-subtitle">
+                Thoughtful, structured sessions centred on Prophetic Medicine principles. All service entries below are editable placeholders.
+              </p>
+              <a href="#book-session" class="btn btn-primary">Schedule a Session</a>
+            </div>
+
+            <figure class="media-frame services-hero-media">
+              <img
+                src="./assets/images/consultation.jpg"
+                alt="Calm sunlit consultation and study room with oak desk, books, herbal tea, and indoor olive tree"
+                class="media-img"
+                referrerpolicy="no-referrer"
+              />
+              <div class="media-fallback" hidden>
+                <span class="fallback-label">[INSERT CONSULTATION IMAGE — assets/images/consultation.jpg]</span>
+              </div>
+            </figure>
+          </div>
+
+          <div class="services-grid">
+            <!-- Service 01 -->
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-index">01.</span>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M12 3v18M3 12h18"></path>
+                  <circle cx="12" cy="12" r="9"></circle>
+                </svg>
+              </div>
+              <h3 class="service-title">[ADD SERVICE TITLE — Consultation 01]</h3>
+              <p class="service-desc">
+                [ADD SERVICE DETAILS — Replace with full description of the initial consultation, session format, and typical duration.]
+              </p>
+              <div class="service-footer">
+                <span class="service-meta">[INSERT DURATION &amp; FEE]</span>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm js-select-service"
+                  data-service="Consultation Type 01 ([ADD SERVICE TITLE])"
+                >
+                  Book Session
+                </button>
+              </div>
+            </article>
+
+            <!-- Service 02 -->
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-index">02.</span>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M7 20h10M12 20V8"></path>
+                  <path d="M12 12c-4 0-6-3-6-6 4 0 6 2 6 6z"></path>
+                  <path d="M12 10c4 0 6-3 6-6-4 0-6 2-6 6z"></path>
+                </svg>
+              </div>
+              <h3 class="service-title">[ADD SERVICE TITLE — Consultation 02]</h3>
+              <p class="service-desc">
+                [ADD SERVICE DETAILS — Replace with natural lifestyle, herbal preparation, or dietary orientation details.]
+              </p>
+              <div class="service-footer">
+                <span class="service-meta">[INSERT DURATION &amp; FEE]</span>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm js-select-service"
+                  data-service="Consultation Type 02 ([ADD SERVICE TITLE])"
+                >
+                  Book Session
+                </button>
+              </div>
+            </article>
+
+            <!-- Service 03 -->
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-index">03.</span>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <line x1="16" y1="3" x2="16" y2="7"></line>
+                  <line x1="8" y1="3" x2="8" y2="7"></line>
+                  <line x1="3" y1="11" x2="21" y2="11"></line>
+                </svg>
+              </div>
+              <h3 class="service-title">[ADD SERVICE TITLE — Follow-Up Session]</h3>
+              <p class="service-desc">
+                [ADD SERVICE DETAILS — Replace with returning visitor review, progress check-in, and continuity details.]
+              </p>
+              <div class="service-footer">
+                <span class="service-meta">[INSERT DURATION &amp; FEE]</span>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm js-select-service"
+                  data-service="Follow-Up Session ([ADD SERVICE TITLE])"
+                >
+                  Book Session
+                </button>
+              </div>
+            </article>
+
+            <!-- Service 04 -->
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-index">04.</span>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <h3 class="service-title">[ADD SERVICE TITLE — Community Workshop]</h3>
+              <p class="service-desc">
+                [ADD SERVICE DETAILS — Replace with educational seminars, mosque talks, or community group sessions.]
+              </p>
+              <div class="service-footer">
+                <span class="service-meta">[INSERT FORMAT &amp; ENQUIRY]</span>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm js-product-enquire"
+                  data-product="Service Enquiry: [ADD SERVICE TITLE — Community Workshop]"
+                >
+                  Enquire
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           E. BOOK A SESSION SECTION
+           BACKEND NOTICE: Clearly identifies future backend integration.
+           ================================================================= -->
+      <section class="section surface-alt" id="book-session" aria-labelledby="booking-heading">
+        <div class="container">
+          <div class="two-col-form-layout">
+            <div class="form-info-col">
+              <p class="eyebrow-text">Appointments</p>
+              <h2 id="booking-heading" class="section-title">Book a Consultation Session</h2>
+              <p class="section-subtitle">
+                Complete the form to prepare your consultation request with Al-Monb'ah.
+              </p>
+
+              <div class="info-notice" role="note">
+                <h3 class="notice-title">Frontend Preview Notice</h3>
+                <p>
+                  This form validates your request and generates a confirmation summary in the browser. Persistent appointment storage, calendar availability checks, email/SMS notifications, and optional payment processing require future backend integration.
+                </p>
+              </div>
+
+              <div class="booking-steps-list">
+                <h3>What happens next</h3>
+                <ol>
+                  <li>Select your preferred consultation type, date, and time window.</li>
+                  <li>Review your validated confirmation summary upon submission.</li>
+                  <li>Optionally forward your booking summary directly via WhatsApp.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <form id="booking-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="booking-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                    <input
+                      type="text"
+                      id="booking-name"
+                      name="fullName"
+                      autocomplete="name"
+                      placeholder="Enter your full name"
+                      required
+                    />
+                    <span class="field-error" id="booking-name-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="booking-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                    <input
+                      type="tel"
+                      id="booking-phone"
+                      name="phone"
+                      autocomplete="tel"
+                      placeholder="e.g. +44 7000 000000"
+                      required
+                    />
+                    <span class="field-error" id="booking-phone-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="booking-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                    <input
+                      type="email"
+                      id="booking-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                    <span class="field-error" id="booking-email-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="booking-type">Preferred Consultation Type <span class="req" aria-hidden="true">*</span></label>
+                    <select id="booking-type" name="consultationType" required>
+                      <option value="">Select a consultation type</option>
+                      <option value="Consultation Type 01 ([ADD SERVICE TITLE])">Consultation Type 01 ([ADD SERVICE TITLE])</option>
+                      <option value="Consultation Type 02 ([ADD SERVICE TITLE])">Consultation Type 02 ([ADD SERVICE TITLE])</option>
+                      <option value="Follow-Up Session ([ADD SERVICE TITLE])">Follow-Up Session ([ADD SERVICE TITLE])</option>
+                      <option value="General Guidance Consultation">General Guidance Consultation</option>
+                    </select>
+                    <span class="field-error" id="booking-type-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="booking-date">Preferred Date <span class="req" aria-hidden="true">*</span></label>
+                    <input type="date" id="booking-date" name="preferredDate" required />
+                    <span class="field-error" id="booking-date-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="booking-time">Preferred Time <span class="req" aria-hidden="true">*</span></label>
+                    <select id="booking-time" name="preferredTime" required>
+                      <option value="">Select a time slot</option>
+                      <option value="Morning (09:00 – 12:00)">Morning (09:00 – 12:00)</option>
+                      <option value="Afternoon (12:30 – 16:00)">Afternoon (12:30 – 16:00)</option>
+                      <option value="Evening (17:00 – 20:00)">Evening (17:00 – 20:00)</option>
+                    </select>
+                    <span class="field-error" id="booking-time-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="booking-message">Additional Message</label>
+                  <textarea
+                    id="booking-message"
+                    name="message"
+                    rows="3"
+                    placeholder="Share any helpful context or scheduling preferences (please avoid sharing sensitive medical records)."
+                  ></textarea>
+                </div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary btn-full" id="booking-submit-btn">
+                    Request Consultation
+                  </button>
+                </div>
+              </form>
+
+              <!-- Booking Confirmation Panel -->
+              <div class="confirmation-panel" id="booking-confirmation" aria-live="polite" hidden>
+                <div class="confirmation-header">
+                  <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <div>
+                    <h3>Consultation Request Prepared</h3>
+                    <p>Preview summary generated (backend storage &amp; automated notifications pending integration).</p>
+                  </div>
+                </div>
+                <dl class="confirmation-summary" id="booking-summary-list"></dl>
+                <div class="confirmation-actions">
+                  <button type="button" class="btn btn-primary" id="booking-send-wa">Send via WhatsApp</button>
+                  <button type="button" class="btn btn-secondary" id="booking-reset-btn">Prepare Another Request</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           F. LEARN DIRECTLY FROM THE USTĀDH (INDEPENDENT SECTION)
+           Separate from consultation bookings.
+           ================================================================= -->
+      <section class="section learn-section geometric-canvas" id="learn" aria-labelledby="learn-heading">
+        <div class="container">
+          <div class="learn-layout">
+            <div class="learn-intro-col">
+              <p class="eyebrow-text">Direct Study &amp; Mentorship</p>
+              <h2 id="learn-heading" class="section-title">Learn Directly from the Ustādh</h2>
+              <p class="lead-copy">
+                This space is dedicated exclusively to visitors wishing to study Prophetic Medicine and traditional principles directly under the guidance of the Ustādh—separate from personal consultation bookings.
+              </p>
+
+              <div class="learn-details-card">
+                <h3>Study Opportunity &amp; Arrangements</h3>
+                <p>
+                  <!-- Replace with actual learning arrangements -->
+                  [INSERT LEARNING ARRANGEMENTS — Describe how prospective students can request study circles, foundational texts, one-to-one mentorship, or seasonal seminars.]
+                </p>
+                <dl class="ustadh-details">
+                  <div class="detail-row">
+                    <dt>Study Format</dt>
+                    <dd>[INSERT FORMAT — e.g. In-person circles / Online structured sessions]</dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt>Direct Contact</dt>
+                    <dd>[INSERT USTĀDH CONTACT DETAILS — WhatsApp &amp; direct study channel]</dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt>Schedule</dt>
+                    <dd>[INSERT STUDY SCHEDULE PLACEHOLDER]</dd>
+                  </div>
+                </dl>
+
+                <div class="learn-direct-cta">
+                  <button
+                    type="button"
+                    class="btn btn-primary js-whatsapp-btn"
+                    data-wa-message="As-salāmu ʿalaykum Ustādh, I am interested in learning Prophetic Medicine directly from you. Could you share available study arrangements?"
+                  >
+                    Message Ustādh Directly on WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prospective Student Enquiry Form -->
+            <div class="form-card">
+              <h3 class="form-card-title">Prospective Student Enquiry</h3>
+              <p class="form-card-subtitle">
+                Express your interest in learning directly from the Ustādh using the form below.
+              </p>
+
+              <form id="learning-form" novalidate>
+                <div class="form-field">
+                  <label for="learn-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="learn-name"
+                    name="fullName"
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                    required
+                  />
+                  <span class="field-error" id="learn-name-error" role="alert"></span>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="learn-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                    <input
+                      type="email"
+                      id="learn-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                    <span class="field-error" id="learn-email-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="learn-phone">WhatsApp / Phone <span class="req" aria-hidden="true">*</span></label>
+                    <input
+                      type="tel"
+                      id="learn-phone"
+                      name="phone"
+                      autocomplete="tel"
+                      placeholder="e.g. +44 7000 000000"
+                      required
+                    />
+                    <span class="field-error" id="learn-phone-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="learn-interest">Primary Learning Interest <span class="req" aria-hidden="true">*</span></label>
+                    <select id="learn-interest" name="interestArea" required>
+                      <option value="">Choose an area of interest</option>
+                      <option value="Foundational Prophetic Medicine">Foundational Prophetic Medicine</option>
+                      <option value="Natural &amp; Botanical Principles">Natural &amp; Botanical Principles</option>
+                      <option value="Direct One-to-One Mentorship">Direct One-to-One Mentorship</option>
+                      <option value="Group Study Circle">Group Study Circle</option>
+                    </select>
+                    <span class="field-error" id="learn-interest-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="learn-format">Preferred Format <span class="req" aria-hidden="true">*</span></label>
+                    <select id="learn-format" name="studyFormat" required>
+                      <option value="">Select study format</option>
+                      <option value="In-Person">In-Person</option>
+                      <option value="Online">Online</option>
+                      <option value="Flexible (In-Person or Online)">Flexible (In-Person or Online)</option>
+                    </select>
+                    <span class="field-error" id="learn-format-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="learn-notes">Your Intention &amp; Background <span class="req" aria-hidden="true">*</span></label>
+                  <textarea
+                    id="learn-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Briefly introduce yourself and share what you hope to learn."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="learn-notes-error" role="alert"></span>
+                </div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary btn-full" id="learn-submit-btn">
+                    Submit Learning Interest
+                  </button>
+                </div>
+              </form>
+
+              <div class="confirmation-panel" id="learning-confirmation" aria-live="polite" hidden>
+                <div class="confirmation-header">
+                  <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <div>
+                    <h3>Learning Enquiry Prepared</h3>
+                    <p>Preview recorded locally. Email delivery and student roster storage require backend integration.</p>
+                  </div>
+                </div>
+                <dl class="confirmation-summary" id="learning-summary-list"></dl>
+                <div class="confirmation-actions">
+                  <button type="button" class="btn btn-primary" id="learning-send-wa">Send to Ustādh on WhatsApp</button>
+                  <button type="button" class="btn btn-secondary" id="learning-reset-btn">New Learning Enquiry</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           G. CONTACT SECTION
+           PLACEHOLDERS: [INSERT WHATSAPP NUMBER], [INSERT BUSINESS EMAIL],
+           [INSERT BUSINESS ADDRESS], [INSERT SOCIAL MEDIA LINKS]
+           ================================================================= -->
+      <section class="section surface-alt" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow-text">Get in Touch</p>
+            <h2 id="contact-heading" class="section-title">Contact Al-Monb'ah</h2>
+            <p class="section-subtitle">
+              Reach out for general questions, product availability enquiries, or community partnerships.
+            </p>
+          </div>
+
+          <div class="two-col-form-layout">
+            <div class="contact-details-col">
+              <div class="contact-card">
+                <h3>Direct Channels</h3>
+                <dl class="contact-list">
+                  <div class="contact-item">
+                    <dt>WhatsApp</dt>
+                    <dd>
+                      <span class="placeholder-value" id="display-whatsapp">[INSERT WHATSAPP NUMBER]</span>
+                      <div class="contact-inline-action">
+                        <button
+                          type="button"
+                          class="btn btn-primary btn-sm js-whatsapp-btn"
+                          data-wa-message="As-salāmu ʿalaykum, I have a general enquiry for Al-Monb'ah."
+                        >
+                          Open WhatsApp Chat
+                        </button>
+                      </div>
+                    </dd>
+                  </div>
+
+                  <div class="contact-item">
+                    <dt>Email Address</dt>
+                    <dd>
+                      <a href="mailto:placeholder@almonbah.example" id="display-email-link" class="text-link">
+                        [INSERT BUSINESS EMAIL]
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div class="contact-item">
+                    <dt>Business Location</dt>
+                    <dd>[INSERT BUSINESS ADDRESS — Replace with city, street address, or appointment-only note.]</dd>
+                  </div>
+
+                  <div class="contact-item">
+                    <dt>Hours</dt>
+                    <dd>[INSERT BUSINESS HOURS]</dd>
+                  </div>
+
+                  <div class="contact-item">
+                    <dt>Social Media</dt>
+                    <dd>
+                      <div class="social-links" aria-label="Social Media Links">
+                        <a href="#contact" class="social-link js-social-placeholder" data-network="Instagram">Instagram ([INSERT LINK])</a>
+                        <a href="#contact" class="social-link js-social-placeholder" data-network="YouTube">YouTube ([INSERT LINK])</a>
+                        <a href="#contact" class="social-link js-social-placeholder" data-network="Telegram">Telegram ([INSERT LINK])</a>
+                      </div>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3 class="form-card-title">Send a Message</h3>
+              <p class="form-card-subtitle">
+                General enquiries and product questions are welcome below.
+              </p>
+
+              <form id="contact-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="contact-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="fullName"
+                      autocomplete="name"
+                      placeholder="Enter your full name"
+                      required
+                    />
+                    <span class="field-error" id="contact-name-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contact-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                    <span class="field-error" id="contact-email-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-subject">Subject / Product Enquiry <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    placeholder="e.g. General Enquiry or Product Name"
+                    required
+                  />
+                  <span class="field-error" id="contact-subject-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Message <span class="req" aria-hidden="true">*</span></label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Write your message or enquiry here..."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="contact-message-error" role="alert"></span>
+                </div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary btn-full" id="contact-submit-btn">
+                    Send Enquiry
+                  </button>
+                </div>
+              </form>
+
+              <div class="confirmation-panel" id="contact-confirmation" aria-live="polite" hidden>
+                <div class="confirmation-header">
+                  <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <div>
+                    <h3>Enquiry Ready</h3>
+                    <p>Preview confirmed in browser. Automated email dispatch requires backend integration.</p>
+                  </div>
+                </div>
+                <dl class="confirmation-summary" id="contact-summary-list"></dl>
+                <div class="confirmation-actions">
+                  <button type="button" class="btn btn-primary" id="contact-send-wa">Continue on WhatsApp</button>
+                  <button type="button" class="btn btn-secondary" id="contact-reset-btn">Send Another Message</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-row">
+              <span class="logo-slot logo-slot-sm">
+                <img
+                  class="brand-logo-img"
+                  data-replaceable-src="./assets/images/logo.png"
+                  alt="Al-Monb'ah Official Logo"
+                  hidden
+                />
+                <span class="logo-placeholder-mark" aria-hidden="true">LOGO</span>
+              </span>
+              <span class="brand-wordmark">Al-Monb'ah</span>
+            </div>
+            <p class="footer-tagline">[INSERT BRAND TAGLINE]</p>
+            <p class="footer-note">
+              Prophetic Medicine products, consultation bookings, and direct study enquiries.
+            </p>
+          </div>
+
+          <div class="footer-links-group">
+            <h3>Navigation</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#book-session">Book a Session</a></li>
+              <li><a href="#learn">Learn from the Ustādh</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-integration-group">
+            <h3>Future Backend Integration Scope</h3>
+            <p class="footer-note">
+              This static frontend is structured for seamless connection to future backend services for:
+            </p>
+            <ul class="integration-list">
+              <li>Appointment storage &amp; calendar sync</li>
+              <li>Automated email &amp; WhatsApp notifications</li>
+              <li>Server-side AI assistant API responses</li>
+              <li>Database persistence &amp; optional payments</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="copyright">&copy; <span id="current-year">2026</span> Al-Monb'ah. All rights reserved.</p>
+          <p class="disclaimer">Educational &amp; traditional wellness information only; not a substitute for licensed medical care.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         BACK TO TOP BUTTON
+         =================================================================== -->
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
+
+    <!-- ===================================================================
+         WEBSITE ASSISTANT (Simulated Predefined Guide)
+         =================================================================== -->
+    <div class="assistant-root" id="assistant-root">
+      <section
+        class="assistant-panel"
+        id="assistant-panel"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="assistant-title"
+        hidden
+      >
+        <div class="assistant-header">
+          <div>
+            <h2 id="assistant-title" class="assistant-title">Al-Monb'ah Assistant</h2>
+            <p class="assistant-subtitle">Simulated Guide · Predefined Responses</p>
+          </div>
+          <button
+            type="button"
+            id="assistant-close"
+            class="assistant-close-btn"
+            aria-label="Close assistant"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="assistant-messages" id="assistant-messages" aria-live="polite"></div>
+
+        <div class="assistant-quick-prompts" aria-label="Quick topics">
+          <button type="button" class="quick-prompt-btn" data-prompt="about">About Al-Monb'ah</button>
+          <button type="button" class="quick-prompt-btn" data-prompt="products">Products</button>
+          <button type="button" class="quick-prompt-btn" data-prompt="services">Services</button>
+          <button type="button" class="quick-prompt-btn" data-prompt="booking">Book Session</button>
+          <button type="button" class="quick-prompt-btn" data-prompt="learn">Learn from Ustādh</button>
+          <button type="button" class="quick-prompt-btn" data-prompt="contact">Contact</button>
+        </div>
+
+        <form class="assistant-input-row" id="assistant-form">
+          <label for="assistant-input" class="sr-only">Ask the website assistant</label>
+          <input
+            type="text"
+            id="assistant-input"
+            placeholder="Ask about products, booking, or learning..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+      </section>
+
+      <button
+        type="button"
+        id="assistant-toggle"
+        class="assistant-launcher"
+        aria-expanded="false"
+        aria-controls="assistant-panel"
+        aria-label="Open Al-Monb'ah Assistant"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="launcher-label">Guide</span>
+      </button>
+    </div>
+
+    <!-- Non-intrusive Status Toast (for configurable placeholder feedback) -->
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

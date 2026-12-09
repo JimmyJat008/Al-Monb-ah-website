@@ -1,0 +1,26 @@
+AL-MONB'AH — IMAGE ASSETS GUIDE
+================================
+
+Place your official and custom images inside this directory (`assets/images/`) using the exact filenames below:
+
+1. logo.png
+   - Status: PLACEHOLDER (Intentionally NOT generated)
+   - Purpose: Official Al-Monb'ah brand logo displayed in the header and footer.
+   - How to add: Save your transparent PNG logo as `assets/images/logo.png`.
+   - The website automatically detects and displays `logo.png` once added.
+
+2. ustadh-portrait.jpg
+   - Status: PLACEHOLDER (Intentionally NOT generated)
+   - Purpose: Verified portrait photograph of the Ustādh in the About section.
+   - How to add: Save the portrait photograph as `assets/images/ustadh-portrait.jpg` (recommended 3:4 or 4:5 portrait ratio).
+   - The website automatically detects and displays `ustadh-portrait.jpg` once added.
+
+3. hero-image.jpg (Included — original botanical apothecary hero photograph)
+4. herbal-ingredients.jpg (Included — original overhead Prophetic ingredients photograph)
+5. product-01.jpg (Included — dark amber cold-pressed oil bottle photograph)
+6. product-02.jpg (Included — raw Sidr honey apothecary jar photograph)
+7. product-03.jpg (Included — botanical herbal blend pouch photograph)
+8. consultation.jpg (Included — quiet consultation and study room photograph)
+
+Optional additional product images:
+- product-04.jpg, product-05.jpg, product-06.jpg can be added and referenced in `index.html` and `script.js`.
