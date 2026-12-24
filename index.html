@@ -24,8 +24,30 @@
       rel="stylesheet"
     />
 
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f4c3a'/%3E%3Cg fill='none' stroke='%23c9a55c' stroke-width='1.5'%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3Crect x='8' y='8' width='16' height='16' transform='rotate(45 16 16)'/%3E%3Ccircle cx='16' cy='16' r='2.5'/%3E%3C/g%3E%3C/svg%3E"
+    />
+
+    <!-- Apply saved or preferred theme before paint to prevent light-mode flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("almonbah_theme");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./script.js"></script>
+    <script src="./script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -166,7 +188,9 @@
                   src="./assets/images/hero-image.jpg"
                   alt="Al-Monb'ah apothecary table featuring natural Sidr honey, black cumin seeds, and olive branches in morning light"
                   class="media-img"
-                  referrerpolicy="no-referrer"
+                  width="1376"
+                  height="768"
+                  fetchpriority="high"
                 />
                 <div class="media-fallback" hidden>
                   <span class="fallback-label">[INSERT HERO IMAGE — assets/images/hero-image.jpg]</span>
@@ -182,26 +206,26 @@
               <p class="funnel-subtitle">Select an area of interest for a direct path to what you need.</p>
             </div>
 
-            <div class="funnel-grid" role="list">
-              <button type="button" class="funnel-card" data-funnel-target="#products" data-funnel-id="products" role="listitem">
+            <div class="funnel-grid">
+              <button type="button" class="funnel-card" data-funnel-target="#products" data-funnel-id="products" aria-pressed="false">
                 <span class="funnel-num">01</span>
                 <span class="funnel-card-title">Discover Products</span>
                 <span class="funnel-card-desc">Browse natural offerings and submit a direct enquiry.</span>
               </button>
 
-              <button type="button" class="funnel-card" data-funnel-target="#services" data-funnel-id="services" role="listitem">
+              <button type="button" class="funnel-card" data-funnel-target="#services" data-funnel-id="services" aria-pressed="false">
                 <span class="funnel-num">02</span>
                 <span class="funnel-card-title">Explore Services</span>
                 <span class="funnel-card-desc">Review consultation options and structured support.</span>
               </button>
 
-              <button type="button" class="funnel-card" data-funnel-target="#book-session" data-funnel-id="book" role="listitem">
+              <button type="button" class="funnel-card" data-funnel-target="#book-session" data-funnel-id="book" aria-pressed="false">
                 <span class="funnel-num">03</span>
                 <span class="funnel-card-title">Book a Consultation</span>
                 <span class="funnel-card-desc">Request a preferred date and time for a session.</span>
               </button>
 
-              <button type="button" class="funnel-card" data-funnel-target="#learn" data-funnel-id="learn" role="listitem">
+              <button type="button" class="funnel-card" data-funnel-target="#learn" data-funnel-id="learn" aria-pressed="false">
                 <span class="funnel-num">04</span>
                 <span class="funnel-card-title">Learn from the Ustādh</span>
                 <span class="funnel-card-desc">Express interest in studying Prophetic Medicine directly.</span>
@@ -273,7 +297,10 @@
                   src="./assets/images/herbal-ingredients.jpg"
                   alt="Natural Prophetic botanical ingredients including dates, olive oil, black seeds, miswak twigs, and mortar on limestone"
                   class="media-img"
-                  referrerpolicy="no-referrer"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div class="media-fallback" hidden>
                   <span class="fallback-label">[INSERT HERBAL INGREDIENTS IMAGE — assets/images/herbal-ingredients.jpg]</span>
@@ -374,11 +401,11 @@
 
           <!-- Functional Category Filters -->
           <div class="filter-bar" role="group" aria-label="Filter products by category">
-            <button type="button" class="filter-btn is-active" data-filter="all">All Offerings</button>
-            <button type="button" class="filter-btn" data-filter="oils">Oils &amp; Extracts</button>
-            <button type="button" class="filter-btn" data-filter="honey">Raw Honey</button>
-            <button type="button" class="filter-btn" data-filter="herbs">Herbal Blends</button>
-            <button type="button" class="filter-btn" data-filter="essentials">Care &amp; Essentials</button>
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Offerings</button>
+            <button type="button" class="filter-btn" data-filter="oils" aria-pressed="false">Oils &amp; Extracts</button>
+            <button type="button" class="filter-btn" data-filter="honey" aria-pressed="false">Raw Honey</button>
+            <button type="button" class="filter-btn" data-filter="herbs" aria-pressed="false">Herbal Blends</button>
+            <button type="button" class="filter-btn" data-filter="essentials" aria-pressed="false">Care &amp; Essentials</button>
           </div>
 
           <!-- Product Grid -->
@@ -390,7 +417,10 @@
                   src="./assets/images/product-01.jpg"
                   alt="Amber glass dropper bottle with dark botanical oil and Nigella sativa seeds"
                   class="media-img"
-                  referrerpolicy="no-referrer"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div class="media-fallback" hidden>
                   <span class="fallback-label">[INSERT PRODUCT IMAGE — product-01.jpg]</span>
@@ -435,7 +465,10 @@
                   src="./assets/images/product-02.jpg"
                   alt="Clear glass apothecary jar of raw golden honey with wooden dipper on limestone"
                   class="media-img"
-                  referrerpolicy="no-referrer"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div class="media-fallback" hidden>
                   <span class="fallback-label">[INSERT PRODUCT IMAGE — product-02.jpg]</span>
@@ -480,7 +513,10 @@
                   src="./assets/images/product-03.jpg"
                   alt="Matte deep emerald botanical pouch beside ceramic bowl of dried herbs and brass scoop"
                   class="media-img"
-                  referrerpolicy="no-referrer"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div class="media-fallback" hidden>
                   <span class="fallback-label">[INSERT PRODUCT IMAGE — product-03.jpg]</span>
@@ -675,7 +711,10 @@
                 src="./assets/images/consultation.jpg"
                 alt="Calm sunlit consultation and study room with oak desk, books, herbal tea, and indoor olive tree"
                 class="media-img"
-                referrerpolicy="no-referrer"
+                width="1200"
+                height="896"
+                loading="lazy"
+                decoding="async"
               />
               <div class="media-fallback" hidden>
                 <span class="fallback-label">[INSERT CONSULTATION IMAGE — assets/images/consultation.jpg]</span>
@@ -832,6 +871,7 @@
                       name="fullName"
                       autocomplete="name"
                       placeholder="Enter your full name"
+                      aria-describedby="booking-name-error"
                       required
                     />
                     <span class="field-error" id="booking-name-error" role="alert"></span>
@@ -845,6 +885,7 @@
                       name="phone"
                       autocomplete="tel"
                       placeholder="e.g. +44 7000 000000"
+                      aria-describedby="booking-phone-error"
                       required
                     />
                     <span class="field-error" id="booking-phone-error" role="alert"></span>
@@ -860,6 +901,7 @@
                       name="email"
                       autocomplete="email"
                       placeholder="you@example.com"
+                      aria-describedby="booking-email-error"
                       required
                     />
                     <span class="field-error" id="booking-email-error" role="alert"></span>
@@ -867,7 +909,7 @@
 
                   <div class="form-field">
                     <label for="booking-type">Preferred Consultation Type <span class="req" aria-hidden="true">*</span></label>
-                    <select id="booking-type" name="consultationType" required>
+                    <select id="booking-type" name="consultationType" aria-describedby="booking-type-error" required>
                       <option value="">Select a consultation type</option>
                       <option value="Consultation Type 01 ([ADD SERVICE TITLE])">Consultation Type 01 ([ADD SERVICE TITLE])</option>
                       <option value="Consultation Type 02 ([ADD SERVICE TITLE])">Consultation Type 02 ([ADD SERVICE TITLE])</option>
@@ -881,13 +923,13 @@
                 <div class="form-grid-2">
                   <div class="form-field">
                     <label for="booking-date">Preferred Date <span class="req" aria-hidden="true">*</span></label>
-                    <input type="date" id="booking-date" name="preferredDate" required />
+                    <input type="date" id="booking-date" name="preferredDate" aria-describedby="booking-date-error" required />
                     <span class="field-error" id="booking-date-error" role="alert"></span>
                   </div>
 
                   <div class="form-field">
                     <label for="booking-time">Preferred Time <span class="req" aria-hidden="true">*</span></label>
-                    <select id="booking-time" name="preferredTime" required>
+                    <select id="booking-time" name="preferredTime" aria-describedby="booking-time-error" required>
                       <option value="">Select a time slot</option>
                       <option value="Morning (09:00 – 12:00)">Morning (09:00 – 12:00)</option>
                       <option value="Afternoon (12:30 – 16:00)">Afternoon (12:30 – 16:00)</option>
@@ -915,7 +957,7 @@
               </form>
 
               <!-- Booking Confirmation Panel -->
-              <div class="confirmation-panel" id="booking-confirmation" aria-live="polite" hidden>
+              <div class="confirmation-panel" id="booking-confirmation" aria-live="polite" tabindex="-1" hidden>
                 <div class="confirmation-header">
                   <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -1000,6 +1042,7 @@
                     name="fullName"
                     autocomplete="name"
                     placeholder="Enter your full name"
+                    aria-describedby="learn-name-error"
                     required
                   />
                   <span class="field-error" id="learn-name-error" role="alert"></span>
@@ -1014,6 +1057,7 @@
                       name="email"
                       autocomplete="email"
                       placeholder="you@example.com"
+                      aria-describedby="learn-email-error"
                       required
                     />
                     <span class="field-error" id="learn-email-error" role="alert"></span>
@@ -1027,6 +1071,7 @@
                       name="phone"
                       autocomplete="tel"
                       placeholder="e.g. +44 7000 000000"
+                      aria-describedby="learn-phone-error"
                       required
                     />
                     <span class="field-error" id="learn-phone-error" role="alert"></span>
@@ -1036,7 +1081,7 @@
                 <div class="form-grid-2">
                   <div class="form-field">
                     <label for="learn-interest">Primary Learning Interest <span class="req" aria-hidden="true">*</span></label>
-                    <select id="learn-interest" name="interestArea" required>
+                    <select id="learn-interest" name="interestArea" aria-describedby="learn-interest-error" required>
                       <option value="">Choose an area of interest</option>
                       <option value="Foundational Prophetic Medicine">Foundational Prophetic Medicine</option>
                       <option value="Natural &amp; Botanical Principles">Natural &amp; Botanical Principles</option>
@@ -1048,7 +1093,7 @@
 
                   <div class="form-field">
                     <label for="learn-format">Preferred Format <span class="req" aria-hidden="true">*</span></label>
-                    <select id="learn-format" name="studyFormat" required>
+                    <select id="learn-format" name="studyFormat" aria-describedby="learn-format-error" required>
                       <option value="">Select study format</option>
                       <option value="In-Person">In-Person</option>
                       <option value="Online">Online</option>
@@ -1065,6 +1110,7 @@
                     name="notes"
                     rows="3"
                     placeholder="Briefly introduce yourself and share what you hope to learn."
+                    aria-describedby="learn-notes-error"
                     required
                   ></textarea>
                   <span class="field-error" id="learn-notes-error" role="alert"></span>
@@ -1077,7 +1123,7 @@
                 </div>
               </form>
 
-              <div class="confirmation-panel" id="learning-confirmation" aria-live="polite" hidden>
+              <div class="confirmation-panel" id="learning-confirmation" aria-live="polite" tabindex="-1" hidden>
                 <div class="confirmation-header">
                   <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -1184,6 +1230,7 @@
                       name="fullName"
                       autocomplete="name"
                       placeholder="Enter your full name"
+                      aria-describedby="contact-name-error"
                       required
                     />
                     <span class="field-error" id="contact-name-error" role="alert"></span>
@@ -1197,6 +1244,7 @@
                       name="email"
                       autocomplete="email"
                       placeholder="you@example.com"
+                      aria-describedby="contact-email-error"
                       required
                     />
                     <span class="field-error" id="contact-email-error" role="alert"></span>
@@ -1210,6 +1258,7 @@
                     id="contact-subject"
                     name="subject"
                     placeholder="e.g. General Enquiry or Product Name"
+                    aria-describedby="contact-subject-error"
                     required
                   />
                   <span class="field-error" id="contact-subject-error" role="alert"></span>
@@ -1222,6 +1271,7 @@
                     name="message"
                     rows="4"
                     placeholder="Write your message or enquiry here..."
+                    aria-describedby="contact-message-error"
                     required
                   ></textarea>
                   <span class="field-error" id="contact-message-error" role="alert"></span>
@@ -1234,7 +1284,7 @@
                 </div>
               </form>
 
-              <div class="confirmation-panel" id="contact-confirmation" aria-live="polite" hidden>
+              <div class="confirmation-panel" id="contact-confirmation" aria-live="polite" tabindex="-1" hidden>
                 <div class="confirmation-header">
                   <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10"></circle>

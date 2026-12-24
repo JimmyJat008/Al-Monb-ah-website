@@ -186,6 +186,23 @@ function initThemeSwitcher() {
     applyTheme(prefersDark ? "dark" : "light");
   }
 
+  // Follow OS theme changes only while the user hasn't picked a manual preference
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSystemThemeChange = (event) => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored === "dark" || stored === "light") return;
+      } catch {
+        // Ignore storage restrictions
+      }
+      applyTheme(event.matches ? "dark" : "light");
+    };
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onSystemThemeChange);
+    }
+  }
+
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -206,49 +223,72 @@ function initThemeSwitcher() {
 
 function initImageSlots() {
   // Probe replaceable placeholder images (logo.png, ustadh-portrait.jpg)
-  // without causing broken image frames before user supplies files.
+  // once per unique URL to avoid duplicate requests before user supplies files.
+  const probeCache = new Map();
+
+  function revealReplaceableImage(img, src) {
+    img.src = src;
+    img.hidden = false;
+
+    const parent = img.parentElement;
+    if (parent) {
+      if (parent.classList.contains("logo-slot")) {
+        parent.classList.add("has-logo");
+        const mark = parent.querySelector(".logo-placeholder-mark");
+        if (mark instanceof HTMLElement) mark.hidden = true;
+      }
+      if (parent.classList.contains("portrait-frame")) {
+        const placeholder = parent.querySelector(".portrait-placeholder");
+        if (placeholder instanceof HTMLElement) placeholder.hidden = true;
+      }
+    }
+  }
+
   const replaceableImgs = document.querySelectorAll("img[data-replaceable-src]");
   replaceableImgs.forEach((img) => {
     if (!(img instanceof HTMLImageElement)) return;
     const src = img.dataset.replaceableSrc;
     if (!src) return;
 
-    const probe = new Image();
-    probe.onload = () => {
-      img.src = src;
-      img.hidden = false;
+    if (!probeCache.has(src)) {
+      probeCache.set(
+        src,
+        new Promise((resolve) => {
+          const probe = new Image();
+          probe.onload = () => resolve(true);
+          probe.onerror = () => resolve(false);
+          probe.src = src;
+        })
+      );
+    }
 
-      const parent = img.parentElement;
-      if (parent) {
-        if (parent.classList.contains("logo-slot")) {
-          parent.classList.add("has-logo");
-          const mark = parent.querySelector(".logo-placeholder-mark");
-          if (mark instanceof HTMLElement) mark.hidden = true;
-        }
-        if (parent.classList.contains("portrait-frame")) {
-          const placeholder = parent.querySelector(".portrait-placeholder");
-          if (placeholder instanceof HTMLElement) placeholder.hidden = true;
-        }
+    probeCache.get(src).then((exists) => {
+      if (exists) {
+        revealReplaceableImage(img, src);
+      } else {
+        // Keep clean intentional placeholder visible
+        img.hidden = true;
       }
-    };
-    probe.onerror = () => {
-      // Keep clean intentional placeholder visible
-      img.hidden = true;
-    };
-    probe.src = src;
+    });
   });
 
-  // Fallback protection for standard images
+  // Fallback protection for standard images (including failures prior to DOMContentLoaded)
+  const showFallback = (img) => {
+    img.hidden = true;
+    const fallback = img.parentElement?.querySelector(".media-fallback");
+    if (fallback instanceof HTMLElement) {
+      fallback.hidden = false;
+    }
+  };
+
   const mediaImgs = document.querySelectorAll("img.media-img");
   mediaImgs.forEach((img) => {
     if (!(img instanceof HTMLImageElement)) return;
-    img.addEventListener("error", () => {
-      img.hidden = true;
-      const fallback = img.parentElement?.querySelector(".media-fallback");
-      if (fallback instanceof HTMLElement) {
-        fallback.hidden = false;
-      }
-    });
+    if (img.complete && img.naturalWidth === 0) {
+      showFallback(img);
+      return;
+    }
+    img.addEventListener("error", () => showFallback(img));
   });
 }
 
@@ -257,6 +297,7 @@ function initImageSlots() {
    ========================================================================== */
 
 function initNavigation() {
+  const header = document.querySelector(".site-header");
   const menuToggle = document.getElementById("mobile-menu-toggle");
   const drawer = document.getElementById("mobile-nav-drawer");
 
@@ -280,21 +321,44 @@ function initNavigation() {
       link.addEventListener("click", () => setMenuOpen(false));
     });
 
+    document.addEventListener("click", (event) => {
+      if (drawer.hidden || !header) return;
+      if (event.target instanceof Node && !header.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !drawer.hidden) {
         setMenuOpen(false);
         menuToggle.focus();
       }
     });
+
+    window.addEventListener(
+      "resize",
+      () => {
+        if (window.innerWidth >= 900 && !drawer.hidden) {
+          setMenuOpen(false);
+        }
+      },
+      { passive: true }
+    );
   }
 
-  // Highlight active desktop nav link on scroll
-  const navLinks = Array.from(document.querySelectorAll(".primary-nav .nav-link"));
-  const sections = navLinks
-    .map((link) => {
-      const href = link.getAttribute("href");
-      return href ? document.querySelector(href) : null;
-    })
+  // Highlight active desktop & mobile nav link on scroll
+  const desktopLinks = Array.from(document.querySelectorAll(".primary-nav .nav-link"));
+  const mobileLinks = Array.from(document.querySelectorAll(".mobile-nav-drawer .mobile-nav-link"));
+  const allNavLinks = [...desktopLinks, ...mobileLinks];
+
+  const sectionIds = new Set(
+    desktopLinks
+      .map((link) => link.getAttribute("href"))
+      .filter((href) => Boolean(href && href.startsWith("#")))
+      .map((href) => href.slice(1))
+  );
+  const sections = Array.from(sectionIds)
+    .map((id) => document.getElementById(id))
     .filter((el) => el instanceof HTMLElement);
 
   if ("IntersectionObserver" in window && sections.length > 0) {
@@ -303,13 +367,18 @@ function initNavigation() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
+          allNavLinks.forEach((link) => {
             const match = link.getAttribute("href") === `#${id}`;
             link.classList.toggle("is-active", match);
+            if (match) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
           });
         });
       },
-      { rootMargin: "-35% 0px -55% 0px" }
+      { rootMargin: "-20% 0px -65% 0px" }
     );
 
     sections.forEach((sec) => observer.observe(sec));
@@ -358,8 +427,12 @@ function initVisitorFunnel() {
       const id = card.getAttribute("data-funnel-id") || "products";
       const target = card.getAttribute("data-funnel-target") || "#products";
 
-      cards.forEach((c) => c.classList.remove("is-selected"));
+      cards.forEach((c) => {
+        c.classList.remove("is-selected");
+        c.setAttribute("aria-pressed", "false");
+      });
       card.classList.add("is-selected");
+      card.setAttribute("aria-pressed", "true");
 
       const guide = guidanceMap[id];
       if (guide) {
@@ -388,8 +461,12 @@ function initProducts() {
     btn.addEventListener("click", () => {
       const filter = btn.getAttribute("data-filter") || "all";
 
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
+      filterButtons.forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
 
       let visibleCount = 0;
       productCards.forEach((card) => {
@@ -407,19 +484,44 @@ function initProducts() {
     });
   });
 
+  // Track user edits so repeated "Enquire" clicks update auto-filled drafts
+  // without overwriting a custom message the visitor typed themselves.
+  const contactMsgEl = document.getElementById("contact-message");
+  if (contactMsgEl instanceof HTMLTextAreaElement) {
+    contactMsgEl.addEventListener("input", () => {
+      delete contactMsgEl.dataset.autofilled;
+    });
+  }
+
   // Product / Service Enquiry button -> prefill contact form
   const enquiryButtons = document.querySelectorAll(".js-product-enquire");
   enquiryButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const itemName = btn.getAttribute("data-product") || "General Enquiry";
+      const contactForm = document.getElementById("contact-form");
+      const contactConfirm = document.getElementById("contact-confirmation");
       const subjectInput = document.getElementById("contact-subject");
       const messageInput = document.getElementById("contact-message");
 
+      if (contactForm instanceof HTMLFormElement) {
+        contactForm.hidden = false;
+        clearFormErrors(contactForm);
+      }
+      if (contactConfirm) {
+        contactConfirm.hidden = true;
+      }
+
       if (subjectInput instanceof HTMLInputElement) {
         subjectInput.value = `Enquiry: ${itemName}`;
+        setFieldError(subjectInput, "contact-subject-error", "");
       }
-      if (messageInput instanceof HTMLTextAreaElement && !messageInput.value.trim()) {
+      if (
+        messageInput instanceof HTMLTextAreaElement &&
+        (!messageInput.value.trim() || messageInput.dataset.autofilled === "true")
+      ) {
         messageInput.value = `As-salāmu ʿalaykum, I would like more information regarding ${itemName}.`;
+        messageInput.dataset.autofilled = "true";
+        setFieldError(messageInput, "contact-message-error", "");
       }
 
       navigateToSection("#contact", "#contact-name");
@@ -437,7 +539,17 @@ function initServices() {
   selectButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const serviceValue = btn.getAttribute("data-service") || "";
+      const bookingForm = document.getElementById("booking-form");
+      const bookingConfirm = document.getElementById("booking-confirmation");
       const selectEl = document.getElementById("booking-type");
+
+      if (bookingForm instanceof HTMLFormElement) {
+        bookingForm.hidden = false;
+        clearFormErrors(bookingForm);
+      }
+      if (bookingConfirm) {
+        bookingConfirm.hidden = true;
+      }
 
       if (selectEl instanceof HTMLSelectElement && serviceValue) {
         const optionExists = Array.from(selectEl.options).some(
@@ -445,6 +557,7 @@ function initServices() {
         );
         if (optionExists) {
           selectEl.value = serviceValue;
+          setFieldError(selectEl, "booking-type-error", "");
         }
       }
 
@@ -476,6 +589,18 @@ function isValidPhone(phone) {
 }
 
 /**
+ * Returns today's local date formatted as YYYY-MM-DD for date input validation.
+ * @returns {string}
+ */
+function getTodayIsoDate() {
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const dd = String(today.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/**
  * @param {HTMLElement | null} inputEl
  * @param {string} errorId
  * @param {string} errorMsg
@@ -483,24 +608,73 @@ function isValidPhone(phone) {
 function setFieldError(inputEl, errorId, errorMsg) {
   const errorEl = document.getElementById(errorId);
   const fieldWrapper = inputEl ? inputEl.closest(".form-field") : null;
+  const hasError = Boolean(errorMsg);
 
   if (fieldWrapper) {
-    fieldWrapper.classList.toggle("has-error", Boolean(errorMsg));
+    fieldWrapper.classList.toggle("has-error", hasError);
+  }
+  if (inputEl) {
+    if (hasError) {
+      inputEl.setAttribute("aria-invalid", "true");
+    } else {
+      inputEl.removeAttribute("aria-invalid");
+    }
   }
   if (errorEl) {
     errorEl.textContent = errorMsg;
   }
 }
 
+/**
+ * Clears all validation error states inside a form.
+ * @param {HTMLFormElement} form
+ */
+function clearFormErrors(form) {
+  form.querySelectorAll(".form-field.has-error").forEach((wrapper) => {
+    wrapper.classList.remove("has-error");
+  });
+  form.querySelectorAll("[aria-invalid='true']").forEach((el) => {
+    el.removeAttribute("aria-invalid");
+  });
+  form.querySelectorAll(".field-error").forEach((errEl) => {
+    errEl.textContent = "";
+  });
+}
+
+/**
+ * Focuses the first invalid field inside a form for keyboard/mobile accessibility.
+ * @param {HTMLFormElement} form
+ */
+function focusFirstInvalid(form) {
+  const firstInvalid = form.querySelector("[aria-invalid='true']");
+  if (firstInvalid instanceof HTMLElement) {
+    firstInvalid.focus();
+  }
+}
+
+/**
+ * Clears a field's inline error as soon as the user updates it.
+ * @param {HTMLFormElement} form
+ */
+function bindLiveErrorClearing(form) {
+  form.querySelectorAll("input, select, textarea").forEach((el) => {
+    const clear = () => {
+      if (el.getAttribute("aria-invalid") !== "true") return;
+      const errorId = el.getAttribute("aria-describedby");
+      if (errorId) {
+        setFieldError(el instanceof HTMLElement ? el : null, errorId, "");
+      }
+    };
+    el.addEventListener("input", clear);
+    el.addEventListener("change", clear);
+  });
+}
+
 function initForms() {
   // Set minimum date on booking date picker to today
   const dateInput = document.getElementById("booking-date");
   if (dateInput instanceof HTMLInputElement) {
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const dd = String(today.getDate()).padStart(2, "0");
-    dateInput.min = `${yyyy}-${mm}-${dd}`;
+    dateInput.min = getTodayIsoDate();
   }
 
   // --- E. Booking Form ---
@@ -513,6 +687,7 @@ function initForms() {
   let lastBookingWaText = "";
 
   if (bookingForm instanceof HTMLFormElement) {
+    bindLiveErrorClearing(bookingForm);
     bookingForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
@@ -566,8 +741,12 @@ function initForms() {
         setFieldError(typeEl, "booking-type-error", "");
       }
 
+      const todayIso = getTodayIsoDate();
       if (!prefDateEl.value) {
         setFieldError(prefDateEl, "booking-date-error", "Please choose a preferred date.");
+        valid = false;
+      } else if (prefDateEl.value < todayIso) {
+        setFieldError(prefDateEl, "booking-date-error", "Please choose today or a future date.");
         valid = false;
       } else {
         setFieldError(prefDateEl, "booking-date-error", "");
@@ -580,7 +759,10 @@ function initForms() {
         setFieldError(timeEl, "booking-time-error", "");
       }
 
-      if (!valid) return;
+      if (!valid) {
+        focusFirstInvalid(bookingForm);
+        return;
+      }
 
       if (bookingSubmitBtn instanceof HTMLButtonElement) {
         bookingSubmitBtn.disabled = true;
@@ -602,7 +784,10 @@ function initForms() {
         lastBookingWaText = `As-salāmu ʿalaykum, I would like to request a consultation at Al-Monb'ah.\nName: ${nameEl.value.trim()}\nType: ${typeEl.value}\nDate: ${prefDateEl.value}\nTime: ${timeEl.value}\nPhone: ${phoneEl.value.trim()}`;
 
         bookingForm.hidden = true;
-        if (bookingConfirm) bookingConfirm.hidden = false;
+        if (bookingConfirm) {
+          bookingConfirm.hidden = false;
+          bookingConfirm.focus({ preventScroll: true });
+        }
 
         if (bookingSubmitBtn instanceof HTMLButtonElement) {
           bookingSubmitBtn.disabled = false;
@@ -619,6 +804,8 @@ function initForms() {
   if (bookingResetBtn && bookingForm instanceof HTMLFormElement && bookingConfirm) {
     bookingResetBtn.addEventListener("click", () => {
       bookingForm.reset();
+      clearFormErrors(bookingForm);
+      lastBookingWaText = "";
       bookingConfirm.hidden = true;
       bookingForm.hidden = false;
     });
@@ -634,6 +821,7 @@ function initForms() {
   let lastLearnWaText = "";
 
   if (learnForm instanceof HTMLFormElement) {
+    bindLiveErrorClearing(learnForm);
     learnForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
@@ -699,7 +887,10 @@ function initForms() {
         setFieldError(notesEl, "learn-notes-error", "");
       }
 
-      if (!valid) return;
+      if (!valid) {
+        focusFirstInvalid(learnForm);
+        return;
+      }
 
       if (learnSubmitBtn instanceof HTMLButtonElement) {
         learnSubmitBtn.disabled = true;
@@ -720,7 +911,10 @@ function initForms() {
         lastLearnWaText = `As-salāmu ʿalaykum Ustādh, I am interested in learning directly from you.\nName: ${nameEl.value.trim()}\nInterest: ${interestEl.value}\nFormat: ${formatEl.value}\nNotes: ${notesEl.value.trim()}`;
 
         learnForm.hidden = true;
-        if (learnConfirm) learnConfirm.hidden = false;
+        if (learnConfirm) {
+          learnConfirm.hidden = false;
+          learnConfirm.focus({ preventScroll: true });
+        }
 
         if (learnSubmitBtn instanceof HTMLButtonElement) {
           learnSubmitBtn.disabled = false;
@@ -737,6 +931,8 @@ function initForms() {
   if (learnResetBtn && learnForm instanceof HTMLFormElement && learnConfirm) {
     learnResetBtn.addEventListener("click", () => {
       learnForm.reset();
+      clearFormErrors(learnForm);
+      lastLearnWaText = "";
       learnConfirm.hidden = true;
       learnForm.hidden = false;
     });
@@ -752,6 +948,7 @@ function initForms() {
   let lastContactWaText = "";
 
   if (contactForm instanceof HTMLFormElement) {
+    bindLiveErrorClearing(contactForm);
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
@@ -799,7 +996,10 @@ function initForms() {
         setFieldError(msgEl, "contact-message-error", "");
       }
 
-      if (!valid) return;
+      if (!valid) {
+        focusFirstInvalid(contactForm);
+        return;
+      }
 
       if (contactSubmitBtn instanceof HTMLButtonElement) {
         contactSubmitBtn.disabled = true;
@@ -818,7 +1018,10 @@ function initForms() {
         lastContactWaText = `As-salāmu ʿalaykum Al-Monb'ah.\nName: ${nameEl.value.trim()}\nSubject: ${subjectEl.value.trim()}\nMessage: ${msgEl.value.trim()}`;
 
         contactForm.hidden = true;
-        if (contactConfirm) contactConfirm.hidden = false;
+        if (contactConfirm) {
+          contactConfirm.hidden = false;
+          contactConfirm.focus({ preventScroll: true });
+        }
 
         if (contactSubmitBtn instanceof HTMLButtonElement) {
           contactSubmitBtn.disabled = false;
@@ -835,6 +1038,12 @@ function initForms() {
   if (contactResetBtn && contactForm instanceof HTMLFormElement && contactConfirm) {
     contactResetBtn.addEventListener("click", () => {
       contactForm.reset();
+      clearFormErrors(contactForm);
+      const msgEl = document.getElementById("contact-message");
+      if (msgEl instanceof HTMLTextAreaElement) {
+        delete msgEl.dataset.autofilled;
+      }
+      lastContactWaText = "";
       contactConfirm.hidden = true;
       contactForm.hidden = false;
     });
@@ -910,25 +1119,36 @@ const AssistantService = {
    */
   async getReply(rawQuery) {
     const query = rawQuery.trim().toLowerCase();
+    const hasWord = (words) =>
+      words.some((w) => {
+        const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return new RegExp(`(?:^|[^\\p{L}\\p{N}])${escaped}(?:[^\\p{L}\\p{N}]|$)`, "iu").test(query);
+      });
 
     // Medical safety boundary check
     const medicalKeywords = [
       "diagnose",
       "diagnosis",
       "cure",
+      "cures",
+      "cured",
       "cancer",
       "diabetes",
       "symptom",
+      "symptoms",
       "pain",
       "fever",
       "illness",
       "disease",
+      "diseases",
       "prescription",
+      "prescribe",
       "dosage",
       "treat",
+      "treatment",
       "medicine for",
     ];
-    if (medicalKeywords.some((kw) => query.includes(kw))) {
+    if (hasWord(medicalKeywords)) {
       return {
         text: "Please note that this simulated website guide cannot diagnose medical conditions, prescribe treatments, or make disease-cure claims. For urgent or clinical health concerns, please consult a qualified medical professional. If you would like to request a Prophetic Medicine consultation or general enquiry with Al-Monb'ah, I can direct you below.",
         actions: [
@@ -938,7 +1158,18 @@ const AssistantService = {
       };
     }
 
-    if (query === "about" || query.includes("al-monb") || query.includes("who") || query.includes("brand")) {
+    if (hasWord(["salam", "salaam", "salām", "assalamu", "hello", "hi", "hey", "marhaba"])) {
+      return {
+        text: "Wa ʿalaykum as-salām! Welcome to Al-Monb'ah. How can I guide you today—Products, Services, Booking a Consultation, Learning directly from the Ustādh, or Contact?",
+        actions: [
+          { label: "Browse Products", target: "#products" },
+          { label: "Book Session", target: "#book-session" },
+          { label: "Learn from Ustādh", target: "#learn" },
+        ],
+      };
+    }
+
+    if (query === "about" || query.includes("al-monb") || hasWord(["who", "brand", "mission"])) {
       return {
         text: "Al-Monb'ah is a Prophetic Medicine brand centred on natural offerings, structured consultations, and direct traditional learning with the Ustādh. You can read the brand mission and Ustādh profile in the About Us section.",
         actions: [
@@ -948,7 +1179,7 @@ const AssistantService = {
       };
     }
 
-    if (query === "products" || query.includes("product") || query.includes("honey") || query.includes("oil") || query.includes("herb") || query.includes("price")) {
+    if (query === "products" || hasWord(["product", "products", "honey", "oil", "oils", "herb", "herbs", "herbal", "price", "prices", "cost", "buy"])) {
       return {
         text: "Our Products Catalogue is organised into Oils & Extracts, Raw Honey, Herbal Blends, and Care & Essentials. Product names, descriptions, and prices are currently structured placeholders—you can filter categories and enquire directly on any item.",
         actions: [
@@ -958,21 +1189,21 @@ const AssistantService = {
       };
     }
 
-    if (query === "services" || query.includes("service")) {
+    if (query === "services" || hasWord(["service", "services", "workshop", "workshops", "consultation", "consultations"])) {
       return {
         text: "Al-Monb'ah lists four structured service slots—including consultations, natural lifestyle guidance, follow-up sessions, and community workshops. Selecting any service pre-fills your request in the booking or contact form.",
         actions: [{ label: "View Services", target: "#services" }],
       };
     }
 
-    if (query === "booking" || query.includes("book") || query.includes("session") || query.includes("appointment")) {
+    if (query === "booking" || hasWord(["book", "booking", "session", "sessions", "appointment", "appointments", "schedule"])) {
       return {
         text: "To request a consultation, head to the Book a Session section and enter your name, contact details, preferred consultation type, date, and time. Note that this initial frontend generates a preview confirmation and WhatsApp summary while backend scheduling integration is pending.",
         actions: [{ label: "Go to Booking Form", target: "#book-session" }],
       };
     }
 
-    if (query === "learn" || query.includes("learn") || query.includes("study") || query.includes("student") || query.includes("ustadh") || query.includes("teach")) {
+    if (query === "learn" || hasWord(["learn", "learning", "study", "studying", "student", "students", "ustadh", "ustādh", "teach", "teacher", "mentor", "mentorship", "class", "classes"])) {
       return {
         text: "If you wish to learn Prophetic Medicine directly from the Ustādh, we have a dedicated section separate from consultation bookings. You can submit the Prospective Student Enquiry form or message the Ustādh directly via WhatsApp.",
         actions: [
@@ -982,7 +1213,7 @@ const AssistantService = {
       };
     }
 
-    if (query === "contact" || query.includes("contact") || query.includes("whatsapp") || query.includes("email") || query.includes("address") || query.includes("location")) {
+    if (query === "contact" || hasWord(["contact", "whatsapp", "email", "address", "location", "phone", "hours"])) {
       return {
         text: "You can reach Al-Monb'ah through the Contact section via the enquiry form, configurable WhatsApp chat, business email, or location details.",
         actions: [{ label: "Go to Contact Section", target: "#contact" }],
